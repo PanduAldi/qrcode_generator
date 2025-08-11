@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Code Generator - Brebes Logo</title>
+  <meta name="description" content="Generator QR Code dengan logo Brebes di tengah. Buat, pratinjau, dan unduh dalam format PNG atau SVG.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <!-- QR Code Styling Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo-circle">B</div>
+      <div class="titles">
+        <h1>QR Code Generator</h1>
+        <p></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="controls card">
+      <h2>Pengaturan</h2>
+
+      <div class="form-grid">
+        <div class="form-control full">
+          <label for="dataInput">Teks/URL</label>
+          <input id="dataInput" type="text" placeholder="Masukkan teks atau URL (mis. https://brebeskab.go.id)" />
+          <small class="hint">QR akan otomatis diupdate saat Anda mengetik jika Auto-Generate aktif.</small>
+        </div>
+
+        <div class="form-control">
+          <label for="sizeInput">Ukuran: <span id="sizeValue">280</span> px</label>
+          <input id="sizeInput" type="range" min="150" max="600" step="10" value="280" />
+        </div>
+
+        <div class="form-control">
+          <label for="eccSelect">Error Correction</label>
+          <select id="eccSelect">
+            <option value="L">L (7%)</option>
+            <option value="M">M (15%)</option>
+            <option value="Q" selected>Q (25%)</option>
+            <option value="H">H (30%)</option>
+          </select>
+        </div>
+
+        <div class="form-control">
+          <label for="dotsSelect">Gaya Dots</label>
+          <select id="dotsSelect">
+            <option value="square" selected>Square</option>
+            <option value="rounded">Rounded</option>
+            <option value="dots">Dots</option>
+            <option value="classy">Classy</option>
+            <option value="classy-rounded">Classy Rounded</option>
+            <option value="extra-rounded">Extra Rounded</option>
+          </select>
+        </div>
+
+        <div class="form-control">
+          <label for="cornersSquareSelect">Corner Square</label>
+          <select id="cornersSquareSelect">
+            <option value="square" selected>Square</option>
+            <option value="extra-rounded">Extra Rounded</option>
+            <option value="dot">Dot</option>
+          </select>
+        </div>
+
+        <div class="form-control">
+          <label for="cornersDotSelect">Corner Dot</label>
+          <select id="cornersDotSelect">
+            <option value="square" selected>Square</option>
+            <option value="dot">Dot</option>
+          </select>
+        </div>
+
+        <div class="form-control">
+          <label for="fgColor">Warna QR</label>
+          <input id="fgColor" type="color" value="#0f172a" />
+        </div>
+
+        <div class="form-control">
+          <label for="bgColor">Warna Latar</label>
+          <input id="bgColor" type="color" value="#ffffff" />
+        </div>
+
+        <div class="form-control">
+          <label for="marginInput">Margin (px)</label>
+          <input id="marginInput" type="number" min="0" max="40" step="1" value="10" />
+        </div>
+
+        <div class="form-control full">
+          <label for="logoFile">Logo Brebes (PNG)</label>
+          <input id="logoFile" type="file" accept="image/png" />
+          <small class="hint">
+            Default akan mencoba memuat: assets/brebes.png (jika tersedia).
+          </small>
+        </div>
+
+        <div class="form-control">
+          <label for="logoSizeRange">Ukuran Logo: <span id="logoSizeValue">23</span>%</label>
+          <input id="logoSizeRange" type="range" min="10" max="40" step="1" value="23" />
+        </div>
+
+        <div class="form-control">
+          <label for="logoMarginRange">Margin Logo: <span id="logoMarginValue">8</span> px</label>
+          <input id="logoMarginRange" type="range" min="0" max="20" step="1" value="8" />
+        </div>
+
+        <div class="form-control checkbox">
+          <input id="hideBgDots" type="checkbox" checked />
+          <label for="hideBgDots">Sembunyikan dots di belakang logo</label>
+        </div>
+
+        <div class="form-control checkbox">
+          <input id="autoGenerate" type="checkbox" checked />
+          <label for="autoGenerate">Auto-Generate</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn primary">Generate</button>
+        <button id="downloadPngBtn" class="btn">Download PNG</button>
+        <button id="downloadSvgBtn" class="btn">Download SVG</button>
+        <button id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </section>
+
+    <section class="preview card">
+      <h2>Pratinjau</h2>
+      <div id="qrContainer" class="qr-container">
+        <div class="loader" id="loader" hidden>
+          <div class="spinner"></div>
+          <span>Merender QR...</span>
+        </div>
+      </div>
+      <small class="tip">
+        Tip: silahkan upload gambar, jika ingin mengubah logo di QRCode.
+      </small>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>QR Code Generator • Brebes</p>
+  </footer>
+</body>
+</html>
